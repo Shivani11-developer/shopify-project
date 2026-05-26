@@ -1,0 +1,83 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "create-your-own-bundle",
+      "blocks": {
+        "product_ekPHyK": {
+          "type": "product",
+          "settings": {
+            "product": "matte-lipstick-rose"
+          }
+        },
+        "product_eDrUAd": {
+          "type": "product",
+          "settings": {
+            "product": "spf50-sunscreen"
+          }
+        },
+        "product_XnTbtG": {
+          "type": "product",
+          "settings": {
+            "product": "vitamin-c-face-serum"
+          }
+        },
+        "product_pV4VFK": {
+          "type": "product",
+          "settings": {
+            "product": "daily-moisturizer"
+          }
+        },
+        "product_rcx8i6": {
+          "type": "product",
+          "settings": {
+            "product": "charcoal-face-mask"
+          }
+        },
+        "product_ReH8Kw": {
+          "type": "product",
+          "settings": {
+            "product": "body-lotion-cocoa"
+          }
+        },
+        "product_a7xXCT": {
+          "type": "product",
+          "settings": {
+            "product": "aloe-vera-gel"
+          }
+        },
+        "product_ePPWd3": {
+          "type": "product",
+          "settings": {
+            "product": "beauty-bundle"
+          }
+        }
+      },
+      "block_order": [
+        "product_ekPHyK",
+        "product_eDrUAd",
+        "product_XnTbtG",
+        "product_pV4VFK",
+        "product_rcx8i6",
+        "product_ReH8Kw",
+        "product_a7xXCT",
+        "product_ePPWd3"
+      ],
+      "settings": {
+        "heading": "Create Your Own Bundle",
+        "description": "Choose products and make your custom bundle."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

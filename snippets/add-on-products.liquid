@@ -1,0 +1,245 @@
+{% if product.metafields.custom.add_ons.value != blank %}
+  <div class="addon-section">
+
+    <div class="addon-header">
+      <h3>You May Also Like</h3>
+      <p>Enhance your purchase with these add-ons</p>
+    </div>
+
+    <div class="addon-grid">
+
+      {% for addon_product in product.metafields.custom.add_ons.value %}
+
+        <div class="addon-card">
+
+          <label class="addon-label">
+
+            <input
+              type="checkbox"
+              class="addon-checkbox"
+              data-variant-id="{{ addon_product.selected_or_first_available_variant.id }}"
+              style="display:none"
+            >
+
+            <span class="checkmark"></span>
+
+            <div class="addon-image">
+              <img
+                src="{{ addon_product.featured_image | image_url: width: 300 }}"
+                alt="{{ addon_product.title }}"
+                width="70"
+                height="70"
+              >
+            </div>
+
+            <div class="addon-content">
+              <h4>{{ addon_product.title }}</h4>
+
+              <p class="addon-price">
+                {{ addon_product.price | money }}
+              </p>
+
+              <span class="addon-tag">
+                Recommended
+              </span>
+            </div>
+
+          </label>
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+
+  </div>
+{% endif %}
+<style>
+    .addon-section {
+  margin-top: 50px;
+  padding: 30px;
+  background: #fafafa;
+  border-radius: 24px;
+  border: 1px solid #ececec;
+}
+
+.addon-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.addon-header h3 {
+  font-size: 28px;
+  margin: 0;
+  font-weight: 700;
+  color: #111;
+}
+
+.addon-header p {
+  margin-top: 8px;
+  color: #666;
+  font-size: 15px;
+}
+
+.addon-grid {
+    display: grid;
+    gap: 20px;
+    align-items: center;
+    grid-auto-flow: column;
+}
+
+.addon-card {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.addon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.addon-label {
+  display: block;
+  cursor: pointer;
+  position: relative;
+  padding: 18px;
+}
+
+.addon-checkbox {
+  display: none;
+}
+
+.checkmark {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #d1d1d1;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.addon-checkbox:checked + .checkmark {
+  background: #000;
+  border-color: #000;
+}
+
+.addon-checkbox:checked + .checkmark::after {
+    content: "✓";
+    position: absolute;
+    color: #fff;
+    font-size: 14px;
+    left: 5px;
+    top: 0px;
+}
+
+.addon-image {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.addon-image img {
+  border-radius: 16px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.addon-card:hover .addon-image img {
+  transform: scale(1.05);
+}
+
+.addon-content h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #111;
+}
+
+.addon-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.addon-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #f4f4f4;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+}
+
+.addon-btn {
+  width: 100%;
+  margin-top: 30px;
+  border: none;
+  border-radius: 16px;
+  background: #111;
+  color: #fff;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.addon-btn:hover {
+  background: #333;
+}
+</style>
+<script>
+ document.querySelectorAll('.addon-checkbox').forEach((checkbox) => {
+
+    checkbox.addEventListener('change', function () {
+
+        const add_on_id = this.getAttribute('data-variant-id');
+        const old_id = document.querySelector('.product-variant-id');
+
+        // Main product always index 0
+        old_id.setAttribute('name', 'items[0][id]');
+
+        if (this.checked) {
+
+            const inputHTML = `
+                <input 
+                    type="hidden" 
+                    value="${add_on_id}" 
+                    data-id="${add_on_id}"
+                    class="addon-product-id">
+            `;
+
+            const lastAddon = document.querySelector('.addon-product-id:last-of-type');
+
+            if (lastAddon) {
+                lastAddon.insertAdjacentHTML("afterend", inputHTML);
+            } else {
+                old_id.insertAdjacentHTML("afterend", inputHTML);
+            }
+
+        } else {
+
+            // Remove correct addon
+            document.querySelector(
+                `.addon-product-id[data-id="${add_on_id}"]`
+            )?.remove();
+        }
+
+        // Re-index all addon inputs
+        document.querySelectorAll('.addon-product-id').forEach((input, i) => {
+            input.setAttribute('name', `items[${i + 1}][id]`);
+        });
+
+    });
+
+});
+
+</script>

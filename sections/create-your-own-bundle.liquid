@@ -1,0 +1,1066 @@
+<section class="bundle-page">
+  <div class="page-width bundle-outer">
+    
+    <div class="bundle-header">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+    </div>
+
+    <div class="bundle-products">
+      {% for block in section.blocks %}
+        <div class="bundle-card">
+          
+          {% if block.settings.product.featured_image %}
+            <img
+              src="{{ block.settings.product.featured_image | image_url: width: 400 }}"
+              alt="{{ block.settings.product.title }}"
+              width="300"
+              height="300"
+            >
+          {% endif %}
+
+          <h3>{{ block.settings.product.title }}</h3>
+
+          <p class="price">
+            {{ block.settings.product.price | money }}
+          </p>
+
+           <div class="quick-view-icon"   data-product-handle="{{ block.settings.product.handle }}">
+
+          <svg xmlns="http://www.w3.org/2000/svg" width="30px" height="30px" viewBox="0 0 24 24" fill="none">
+          <g clip-path="url(#clip0_15_200)">
+          <rect width="24" height="24" fill="white"/>
+          <circle cx="12" cy="13" r="2" stroke="#a49e99" stroke-linejoin="round"/>
+          <path d="M12 7.5C7.69517 7.5 4.47617 11.0833 3.39473 12.4653C3.14595 12.7832 3.14595 13.2168 3.39473 13.5347C4.47617 14.9167 7.69517 18.5 12 18.5C16.3048 18.5 19.5238 14.9167 20.6053 13.5347C20.8541 13.2168 20.8541 12.7832 20.6053 12.4653C19.5238 11.0833 16.3048 7.5 12 7.5Z" stroke="#a49e99" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <defs>
+          <clipPath id="clip0_15_200">
+          <rect width="24" height="24" fill="white"/>
+          </clipPath>
+          </defs>
+          </svg>
+       
+      </div>
+
+          <button
+            class="bundle-btn"
+            data-variant-id="{{ block.settings.product.selected_or_first_available_variant.id }}"
+            data-variant-img="{{ block.settings.product.featured_image | image_url: width: 200 }}"
+            data-variant-title="{{ block.settings.product.title }}"
+            data-varinat-price="{{ block.settings.product.selected_or_first_available_variant.price | money }}"
+
+          >
+            Add to Bundle
+          </button>
+          
+        <div class="quantity"> 
+            <button class="quantity__button quantity__button--decrement" aria-label="Decrease quantity" fdprocessedid="q6n7g"> 
+              <span class="ui-disc ui-disc--type-transparent" data-astro-cid-wclhf6aa=""> <svg class="icon icon--minus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 2" width="10" height="2"><path d="M9.122.02H5.935L5.5 0h-1l-.494.02h-2.65c-.453 0-.57.1-.688.402C.568.788.51 1.165.5 1.545c0 .201.067.385.319.385h7.766c.453 0 .587-.1.688-.402.114-.369.171-.753.168-1.14 0-.184-.067-.368-.319-.368Z"></path></svg>
+                    </span>  </button> <span x-text="quantity" class="quantity__number" data-astro-cid-bzmrfdo4="">0</span>
+                   <button class="quantity__button quantity__button--increment" aria-label="Increase quantity" fdprocessedid="ka9gfh"> <span class="ui-disc ui-disc--type-transparent" data-astro-cid-wclhf6aa="">  <svg class="icon icon--plus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" width="10" height="10"><path d="M5.935 4.02h3.187c.252 0 .319.184.319.368.003.387-.054.77-.168 1.14-.1.302-.235.402-.688.402h-2.65v3.117c0 .269-.168.47-.89.47-.72 0-1.04-.118-1.04-.537V5.93H.82C.567 5.93.5 5.746.5 5.545c.011-.38.067-.757.168-1.123.117-.302.235-.402.688-.402h2.65V.97c0-.269.168-.47.889-.47s1.04.117 1.04.52v3Z"></path></svg> 
+                   </span>  </button> </div>
+        </div>
+       
+      {% endfor %}
+      
+    </div>
+    <div class="bundle-selected">
+      <div class="bundleBorder-box">
+          <div class="CustomizedBox-top">
+            
+              <h3 class="side_cart_heading">CREATE YOUR CUSTOM BUNDLE</h3>
+            
+            
+              <p class="side_cart_description"></p><p>Save up to 20% when you stock up on your go-to product or mix and match all Your Jenna Bee favorites. The more you add, the more you save.</p><p></p>
+            
+          </div>
+          <div class="timeline-Customized-box">
+            <div class="bundle-progress-bar">
+              
+              
+                <div class="bundle-progress-bar__item">
+                  <span class="bundle-progress-bar__value empty-value" data-start-val="5">
+                    
+                  </span>
+                </div>
+                
+              
+                <div class="bundle-progress-bar__item">
+                  <span class="bundle-progress-bar__value empty-value" data-start-val="
+                  10
+                ">
+                    
+                  10
+                
+                      <span class="bundle-progress__percent-sign">％</span>
+                    
+                  </span>
+                </div>
+                
+              
+                <div class="bundle-progress-bar__item">
+                  <span class="bundle-progress-bar__value empty-value" data-start-val="
+                  15
+                ">
+                    
+                  15
+                
+                      <span class="bundle-progress__percent-sign">％</span>
+                    
+                  </span>
+                </div>
+                
+              
+                <div class="bundle-progress-bar__item">
+                  <span class="bundle-progress-bar__value empty-value" data-start-val="
+                  20
+                ">
+                    
+                  20
+                
+                      <span class="bundle-progress__percent-sign">％</span>
+                    
+                  </span>
+                </div>
+                
+              
+            </div>
+            <div class="mini_temporary_cart mobile_position">
+              
+              
+                <div class="bundle_box bundle_product_1 empty_product_1 Customized-flex-outer" data-set-type="empty">
+                  <div class="Customized-flex bg-transparent">
+                    <div class="Customized-imageBox" data-set-type="empty">
+                      <div class="innerImage-box">
+                        <img class="discount_product_image" src="//jennabeehandmade.com/cdn/shop/files/empty_small.png?v=14334160454743996902" alt="" width="10" height="10">
+                      </div>
+                      <div class="ProductConetnt-box">
+                        <h4 class="select_a_product">Select a product</h4>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              
+                <div class="bundle_box bundle_product_2 empty_product_2 Customized-flex-outer" data-set-type="empty">
+                  <div class="Customized-flex bg-transparent">
+                    <div class="Customized-imageBox" data-set-type="empty">
+                      <div class="innerImage-box">
+                        <img class="discount_product_image" src="//jennabeehandmade.com/cdn/shop/files/empty_small.png?v=14334160454743996902" alt="" width="10" height="10">
+                      </div>
+                      <div class="ProductConetnt-box">
+                        <h4 class="select_a_product">Select a product</h4>
+                        
+                          <div class="Unlock_offer">Unlock 
+                  10
+                % off</div>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              
+                <div class="bundle_box bundle_product_3 empty_product_3 Customized-flex-outer" data-set-type="empty">
+                  <div class="Customized-flex bg-transparent">
+                    <div class="Customized-imageBox" data-set-type="empty">
+                      <div class="innerImage-box">
+                        <img class="discount_product_image" src="//jennabeehandmade.com/cdn/shop/files/empty_small.png?v=14334160454743996902" alt="" width="10" height="10">
+                      </div>
+                      <div class="ProductConetnt-box">
+                        <h4 class="select_a_product">Select a product</h4>
+                        
+                          <div class="Unlock_offer">Unlock 
+                  15
+                % off</div>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              
+                <div class="bundle_box bundle_product_4 empty_product_4 Customized-flex-outer" data-set-type="empty">
+                  <div class="Customized-flex bg-transparent">
+                    <div class="Customized-imageBox" data-set-type="empty">
+                      <div class="innerImage-box">
+                        <img class="discount_product_image" src="//jennabeehandmade.com/cdn/shop/files/empty_small.png?v=14334160454743996902" alt="" width="10" height="10">
+                      </div>
+                      <div class="ProductConetnt-box">
+                        <h4 class="select_a_product">Select a product</h4>
+                        
+                          <div class="Unlock_offer">Unlock 
+                  20
+                % off</div>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              
+            </div>
+            <div class="product_price-total-Subtotal">
+              <div class="Congrats_text">
+                <p>Add products to the bundle to get discount.</p>
+              </div>
+              <div class="subtotal">
+                <span class="subtotalText">Subtotal </span>
+                <span class="subtotalPrice"> 0.00</span>
+              </div>
+              <div class="Discount_outer">
+                <span class="Discount_sec">Discount </span>
+                <span class="DiscountPrice"> 0.00</span>
+              </div>
+              <div class="total_outer">
+                <span class="total-Text">Total </span>
+                <span class="TotalPrice"> 0.00</span>
+              </div>
+              <button class="add_to_cart" fdprocessedid="l1zop">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M11.3249 6.16683V0H9.63712V6.16683H0L3.37553 20H16.1857L20 6.16683H11.3249ZM14.9789 18.0139H4.67509L2.2447 8.15293H17.6878L14.9789 18.0139Z" fill="white"></path>
+                </svg>
+                ADD TO CART
+              </button>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+  {% comment %}  {% endcomment %}
+   <div class="quick-view-modal">
+
+    <div class="quick-view-content">
+
+        <span class="close-modal">&times;</span>
+
+        <div class="quick-view-left">
+            <img class="modal-img" src="" alt="" height="" width="">
+        </div>
+
+        <div class="quick-view-right">
+
+            <h2 class="modal-title"></h2>
+
+            <p class="modal-price"></p>
+
+            <div class="modal-description"></div>
+
+            <select class="modal-variants"></select>
+
+            <button class="modal-add-cart">
+                Add To Bundle
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<style>
+.bundle-page {
+  padding: 50px 20px;
+}
+
+.bundle-outer {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+.bundle-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.bundle-header h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.bundle-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.bundle-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  position: relative;
+}
+.quick-view-icon {
+    position: absolute;
+    top: 10px;
+    right: 11px;
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: -1px 1px 4px gray;
+    z-index: 1;
+}
+.quick-view-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+.bundle-card img {
+  width: 100%;
+    border-radius: 10px;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+.bundle-card h3 {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+.price {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.bundle-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: auto;
+}
+.bundle-card .quantity {
+   background: white;
+    padding: 9px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    min-width: 124px;
+    width: fit-content;
+}
+.bundleBorder-box {
+    border-radius: 10px;
+    box-sizing: border-box;
+    border: 1px solid #000;
+    position: sticky;
+    top: 0;
+}
+.CustomizedBox-top {
+    border-radius: 10px 10px 0 0;
+    background: #fffcf8;
+    padding: 15px 25px;
+    border-bottom: 1px solid #000;
+}
+.CustomizedBox-top h3 {
+    margin: 0;
+    font-family: "Coconat";
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 30px;
+    text-transform: uppercase;
+}
+.CustomizedBox-top p {
+    margin: 10px 0 0;
+    font-family: Coconat;
+    font-size: 16px;
+    font-weight: 400;
+    max-width: 390px;
+    color: #000;
+}
+.timeline-Customized-box {
+    position: relative;
+    margin-top: 30px;
+    width: 100%;
+    overflow-y: auto;
+}
+.bundle-progress-bar {
+    flex-direction: column;
+    left: 30px;
+    position: absolute;
+    display: flex;
+    top: 0;
+}
+.bundle-progress-bar__item:first-child {
+    border-top: 0.5px solid rgba(0, 0, 0, 0.5);
+    border-radius: 20px 20px 0 0;
+    background: #fff;
+    position: relative;
+    height: 114px;
+    top: 57px;
+}
+span.bundle-progress-bar__value.empty-value {
+    background: #fff;
+    border: 0.5px solid rgba(0, 0, 0, 0.5);
+    display: flex;
+    border-radius: 90px;
+    align-items: center;
+    width: 40px;
+    justify-content: center;
+    height: 40px;
+    left: -18px;
+    position: relative;
+    color: #000;
+    font-size: 12px;
+    font-weight: 500;
+    top: -20px;
+    z-index: 2;
+    padding-left: 3px;
+}
+.mini_temporary_cart {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+.mini_temporary_cart .bundle_box {
+    width: 100%;
+}
+.Customized-flex {
+    height: 100px;
+    padding-right: 25px;
+    position: relative;
+    margin: 0 30px 0 70px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+}
+.Customized-imageBox {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    justify-content: left;
+}
+.innerImage-box {
+    border-radius: 10px;
+    border: 1px solid #d9d9d9;
+    background: #cfa871;
+    width: 80px;
+    height: 80px;
+    padding: 0px;
+    box-sizing: border-box;
+    margin-right: 20px;
+}
+.Customized-flex.bg-transparent .innerImage-box {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.Customized-imageBox .innerImage-box img {
+    max-width: 10px;
+    max-height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.ProductConetnt-box {
+    position: relative;
+}
+.ProductConetnt-box h4 {
+    color: #000;
+    font-family: "Coconat";
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: capitalize;
+    margin: 0;
+}
+.product_price-total-Subtotal {
+    padding: 0 20px 0 20px;
+    margin-top: 40px;
+}
+.product_price-total-Subtotal .subtotal {
+    display: flex;
+    justify-content: space-between;
+}
+.subtotal span.subtotalText {
+    color: #000;
+    font-family: "Coconat";
+    font-size: 18px;
+    font-weight: 400;
+}
+.subtotal span.subtotalPrice {
+    color: #000;
+    font-family: "Coconat";
+    font-size: 18px;
+    font-weight: 400;
+}
+.Discount_outer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    border-bottom: 1px solid #00000033;
+    padding-bottom: 22px;
+}
+span.Discount_sec {
+    color: #f23023;
+    font-family: "Coconat";
+    font-size: 18px;
+    font-weight: 400;
+}
+.Discount_outer span.DiscountPrice {
+    color: #f23023;
+    font-family: "Coconat";
+    font-size: 18px;
+    font-weight: 400;
+}
+.total_outer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.total_outer span.total-Text {
+    color: #000;
+    font-family: "Coconat";
+    font-size: 22px;
+    font-weight: 400;
+}
+.total_outer span.TotalPrice {
+    color: #000;
+    font-family: "Coconat";
+    font-size: 22px;
+    font-weight: 400;
+}
+.product_price-total-Subtotal .add_to_cart {
+    background: #000;
+    width: 100%;
+    min-height: 73px;
+    color: #fff;
+    font-family: "Coconat";
+    font-size: 20px;
+    border-radius: 5px;
+    border: unset;
+    margin: 30px 0 45px;
+    cursor: pointer;
+    transition: all 0.5s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 5px;
+}
+.mini_temporary_cart {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+.bundle-progress-bar__item:first-child::before {
+    content: "";
+    position: absolute;
+    top: auto;
+    width: 6px;
+    height: 170px;
+    left: 0;
+    border: 0.5px solid rgba(0, 0, 0, 0.5);
+    bottom: 0;
+    border-radius: 50px;
+}
+.bundle-progress-bar__item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    z-index: 1;
+    background: #ebd8c3;
+    transition: 0.5s all ease-in-out;
+}
+.bundle-progress-bar__item:first-child span.bundle-progress-bar__value.empty-value {
+    width: 20px;
+    height: 20px;
+    left: -7px;
+}
+.bundle-progress-bar__item {
+    background: #fff;
+    border-style: solid;
+    border-width: 1px;
+    width: 6px;
+    border: 0.5px solid rgba(0, 0, 0, 0.5);
+    background: #fff;
+    position: relative;
+    height: 114px;
+    border-bottom: 0;
+    border-top: 0;
+    top: 57px;
+}
+.product_price-total-Subtotal {
+    padding: 0 20px 0 20px;
+    margin-top: 40px;
+}
+.bundle-progress-bar__item:last-child {
+    top: auto;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.5);
+    border-radius: 0 0 20px 20px;
+}
+.bundle-progress-bar__item:last-child span.bundle-progress-bar__value.empty-value {
+    top: 40px;
+}
+.remove-product {
+    position: absolute;
+    top: 9px;
+    right: 7px;
+    border: 1px solid;
+    padding: 0px 6px;
+    font-size: 11px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    color: gray;
+}
+.quick-view-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.quick-view-modal.active {
+    display: flex;
+}
+
+.quick-view-content {
+    background: #fff;
+    width: 800px;
+    max-width: 95%;
+    border-radius: 12px;
+    display: flex;
+    gap: 40px;
+    padding: 30px;
+    position: relative;
+}
+
+.quick-view-left,
+.quick-view-right {
+    width: 50%;
+}
+
+.modal-img {
+    width: 100%;
+}
+
+.modal-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.modal-price {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.modal-description {
+    margin-bottom: 20px;
+}
+
+.modal-variants {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-add-cart {
+    width: 100%;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+}
+@media(max-width:768px) {
+  .bundle-products {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(min-width: 769px){
+  .bundle-header, .bundle-products {
+    width: 70%;
+  }
+  .bundle-selected{
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
+}
+</style>
+<script>document.querySelectorAll(".bundle-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const img = this.getAttribute("data-variant-img");
+        const title = this.getAttribute("data-variant-title");
+        const price = this.getAttribute("data-variant-price");
+
+        const quantityBox = this.nextElementSibling;
+        const quantityValue = quantityBox.querySelector(".quantity__number");
+
+        // Get latest empty boxes count
+        let addProductCount = document.querySelectorAll(
+            '.Customized-imageBox[data-set-type="empty"]'
+        ).length;
+
+        // First Add Product
+        if (addProductCount > 0) {
+            quantityBox.style.display = "flex";
+            quantityValue.innerHTML = 1;
+            this.style.display = "none";
+
+            addProduct(img, title);
+        }
+
+        // Increment
+        const increment = quantityBox.querySelector(
+            ".quantity__button--increment"
+        );
+
+        increment.onclick = function () {
+
+            let addProductCount = document.querySelectorAll(
+                '.Customized-imageBox[data-set-type="empty"]'
+            ).length;
+
+            if (addProductCount > 0) {
+                addProduct(img, title);
+
+                quantityValue.innerHTML =
+                    Number(quantityValue.innerHTML) + 1;
+            }
+        };
+
+        // Decrement
+        const decrement = quantityBox.querySelector(
+            ".quantity__button--decrement"
+        );
+
+        decrement.onclick = function () {
+
+            let currentQty = Number(quantityValue.innerHTML);
+
+            if (currentQty > 1) {
+                quantityValue.innerHTML = currentQty - 1;
+
+                // remove last added product
+                const addedProducts =
+                    document.querySelectorAll(".added-product");
+
+                if (addedProducts.length > 0) {
+                    const lastProduct =
+                        addedProducts[addedProducts.length - 1];
+
+                    const previousBox =
+                        lastProduct.previousElementSibling;
+
+                    lastProduct.remove();
+
+                    if (
+                        previousBox &&
+                        previousBox.classList.contains(
+                            "Customized-imageBox"
+                        )
+                    ) {
+                        previousBox.style.display = "flex";
+                        previousBox.setAttribute(
+                            "data-set-type",
+                            "empty"
+                        );
+                    }
+                }
+
+            } else if (currentQty === 1) {
+
+                quantityValue.innerHTML = 0;
+                quantityBox.style.display = "none";
+                button.style.display = "flex";
+
+                // remove last product
+                const addedProducts =
+                    document.querySelectorAll(".added-product");
+
+                if (addedProducts.length > 0) {
+                    const lastProduct =
+                        addedProducts[addedProducts.length - 1];
+
+                    const previousBox =
+                        lastProduct.previousElementSibling;
+
+                    lastProduct.remove();
+
+                    if (
+                        previousBox &&
+                        previousBox.classList.contains(
+                            "Customized-imageBox"
+                        )
+                    ) {
+                        previousBox.style.display = "flex";
+                        previousBox.setAttribute(
+                            "data-set-type",
+                            "empty"
+                        );
+                    }
+                }
+            }
+        };
+    });
+});
+
+// Add Product Function
+function addProduct(img, title) {
+
+    const elements = document.querySelectorAll(
+        ".Customized-imageBox"
+    );
+
+    for (const element of elements) {
+
+        if (
+            element.getAttribute("data-set-type") === "empty"
+        ) {
+
+            element.setAttribute(
+                "data-set-type",
+                "filled"
+            );
+
+            element.style.display = "none";
+
+            element.insertAdjacentHTML(
+                "afterend",
+                `
+                <div class="Customized-imageBox added-product">
+                    <div class="innerImage-box">
+                        <img class="discount_product_image"
+                            src="${img}"
+                            alt="${title}"
+                            style="width:100%;
+                                   min-width:80px;
+                                   min-height:80px;
+                                   max-width:80px;
+                                   max-height:80px;">
+                    </div>
+
+                    <div class="ProductConetnt-box">
+                        <h4 class="select_a_product">
+                            ${title}
+                        </h4>
+                    </div>
+
+                    <span class="remove-product">x</span>
+                </div>
+            `
+            );
+
+            break;
+        }
+    }
+}
+
+// Remove Product
+document.addEventListener("click", function (e) {
+
+    if (e.target.classList.contains("remove-product")) {
+
+        const productBox =
+            e.target.closest(".added-product");
+
+        const customizedBox =
+            productBox.previousElementSibling;
+
+        productBox.remove();
+
+        if (
+            customizedBox &&
+            customizedBox.classList.contains(
+                "Customized-imageBox"
+            )
+        ) {
+            customizedBox.style.display = "flex";
+            customizedBox.setAttribute(
+                "data-set-type",
+                "empty"
+            );
+        }
+    }
+    
+});
+{% comment %} document.querySelectorAll('.quick-view-icon').forEach(button => {
+
+    button.addEventListener('click', function () {
+
+        const data = this.previousElementSibling.dataset;
+
+        // Modal data set
+        document.querySelector('.modal-img').src =
+            data.variantImg.startsWith('//')
+            ? 'https:' + data.variantImg
+            : data.variantImg;
+
+        document.querySelector('.modal-title')
+            .textContent = data.variantTitle;
+
+        document.querySelector('.modal-price')
+            .textContent = data.varinatPrice;
+
+        document.querySelector('.modal-add-cart')
+            .setAttribute(
+                'data-variant-id',
+                data.variantId
+            );
+
+        document.querySelector('.quick-view-modal')
+            .classList.add('active');
+    });
+}); {% endcomment %}
+
+document.querySelectorAll('.quick-view-icon').forEach(button => {
+
+    button.addEventListener('click', function () {
+
+        const handle =
+            this.dataset.productHandle;
+            fetch('/cart.js')
+    .then(response => response.json())
+    .then(cart => {
+        console.log(cart);
+    });
+
+        fetch(`/products/${handle}.js`)
+        .then(response => response.json())
+        .then(product => {
+
+            console.log(product);
+
+            // Image
+            document.querySelector('.modal-img')
+            .src = product.featured_image;
+
+            // Title
+            document.querySelector('.modal-title')
+            .textContent = product.title;
+
+            // Price
+            {% comment %} document.querySelector('.modal-price')
+            .textContent = Shopify.formatMoney(
+                product.price,
+                Shopify.money_format
+            );
+
+            // Description {% endcomment %}
+            document.querySelector('.modal-description')
+            .innerHTML = product.description;
+
+            // Variant dropdown
+            const variantSelect =
+                document.querySelector('.modal-variants');
+
+            variantSelect.innerHTML = '';
+
+            product.variants.forEach(variant => {
+
+                variantSelect.innerHTML += `
+                    <option value="${variant.id}">
+                        ${variant.title}
+                    </option>
+                `;
+            });
+
+            // Add variant id to button
+            document.querySelector('.modal-add-cart')
+            .setAttribute(
+                'data-variant-id',
+                product.variants[0].id
+            );
+
+            // Change variant
+            variantSelect.addEventListener('change', function () {
+
+                document.querySelector('.modal-add-cart')
+                .setAttribute(
+                    'data-variant-id',
+                    this.value
+                );
+            });
+
+            // Open modal
+            document.querySelector('.quick-view-modal')
+            .classList.add('active');
+        });
+    });
+});
+document.querySelector('.close-modal')
+.addEventListener('click', function () {
+
+    document.querySelector('.quick-view-modal')
+    .classList.remove('active');
+});
+
+
+// Close outside click
+document.querySelector('.quick-view-modal')
+.addEventListener('click', function (e) {
+
+    if (e.target === this) {
+        this.classList.remove('active');
+    }
+});
+
+
+</script>
+
+{% schema %}
+{
+  "name": "Create Your Own Bundle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Create Your Own Bundle"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Choose products and make your custom bundle."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Bundle Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Create Your Own Bundle"
+    }
+  ]
+}
+{% endschema %}

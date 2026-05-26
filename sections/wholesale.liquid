@@ -1,0 +1,21 @@
+{% comment %}
+  Wholesale Price Snippet
+  Usage: {% render 'wholesale-price', product: product %}
+  Shows wholesale price for tagged customers, normal price for everyone else.
+{% endcomment %}
+
+{% assign is_wholesale = false %}
+{% if customer and customer.tags contains 'wholesale' %}
+  {% assign is_wholesale = true %}
+{% endif %}
+
+{% if is_wholesale and product.metafields.custom.wholesale_price != blank %}
+  <div class="wholesale-price-wrapper">
+    <span class="wholesale-label" style="font-size:0.75em; color:#888; display:block;">Wholesale Price</span>
+    <span class="wholesale-price price__regular">
+      {{ product.metafields.custom.wholesale_price | money }}
+    </span>
+  </div>
+{% else %}
+  {% render 'price', product: product, use_variant: true, show_badges: true %}
+{% endif %}
